@@ -482,7 +482,7 @@ private fun MiniPlayer(file:MediaFile,playing:Boolean,dark:Boolean,controller:Me
         }
     }
     Box(Modifier.fillMaxWidth().padding(horizontal=10.dp,vertical=5.dp).clip(RoundedCornerShape(17.dp))) {
-        if (art != null) Image(art!!.asImageBitmap(),contentDescription=null,modifier=Modifier.fillMaxSize().blur(10.dp).graphicsLayer { alpha=0.24f; scaleX=1.08f; scaleY=1.08f },contentScale=ContentScale.Crop)
+        if (art != null) Image(art!!.asImageBitmap(),contentDescription=null,modifier=Modifier.matchParentSize().blur(10.dp).graphicsLayer { alpha=0.24f; scaleX=1.08f; scaleY=1.08f },contentScale=ContentScale.Crop)
         Box(Modifier.fillMaxWidth().roundGlass(dark,Purple,RoundedCornerShape(17.dp))) {
             Column(Modifier.fillMaxWidth().animateContentSize()) {
                 Row(Modifier.fillMaxWidth().clickable(onClick=onClick).padding(horizontal=10.dp,vertical=7.dp),verticalAlignment=Alignment.CenterVertically) {
