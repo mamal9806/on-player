@@ -478,13 +478,13 @@ private fun MiniPlayer(file:MediaFile,playing:Boolean,dark:Boolean,controller:Me
         while (true) {
             pos = controller?.currentPosition?.coerceAtLeast(0L) ?: 0L
             dur = controller?.duration?.takeIf { it > 0L } ?: 0L
-            kotlinx.coroutines.delay(if (playing) 500L else 1000L)
+            kotlinx.coroutines.delay(if (playing) 900L else 1500L)
         }
     }
     Box(Modifier.fillMaxWidth().padding(horizontal=10.dp,vertical=5.dp).clip(RoundedCornerShape(17.dp))) {
-        if (art != null) Image(art!!.asImageBitmap(),contentDescription=null,modifier=Modifier.matchParentSize().blur(10.dp).graphicsLayer { alpha=0.24f; scaleX=1.08f; scaleY=1.08f },contentScale=ContentScale.Crop)
+        if (art != null) Image(art!!.asImageBitmap(),contentDescription=null,modifier=Modifier.matchParentSize().blur(3.dp).graphicsLayer { alpha=0.12f; scaleX=1.04f; scaleY=1.04f },contentScale=ContentScale.Crop)
         Box(Modifier.fillMaxWidth().roundGlass(dark,Purple,RoundedCornerShape(17.dp))) {
-            Column(Modifier.fillMaxWidth().animateContentSize()) {
+            Column(Modifier.fillMaxWidth()) {
                 Row(Modifier.fillMaxWidth().clickable(onClick=onClick).padding(horizontal=10.dp,vertical=7.dp),verticalAlignment=Alignment.CenterVertically) {
                     Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(Purple),contentAlignment=Alignment.Center) { if(art!=null)Image(art!!.asImageBitmap(),null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop)else Icon(Icons.Default.MusicNote,null,tint=Color.White) }
                     Column(Modifier.weight(1f).padding(horizontal=10.dp)) { Text(file.displayTitle,color=if(dark)Color.White else Color(0xFF20202A),fontWeight=FontWeight.SemiBold,maxLines=1);Text(file.displayArtist,color=if(dark) Color(0xFFB8B8C8) else Color(0xFF555967),fontSize=11.sp,maxLines=1) }
