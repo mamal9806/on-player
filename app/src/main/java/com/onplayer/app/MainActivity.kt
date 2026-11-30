@@ -135,15 +135,15 @@ fun OnPlayerApp(vm: OnPlayerViewModel = viewModel()) {
         onDispose { runCatching { context.unregisterReceiver(receiver) } }
     }
     val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
-    val isAmoled = themeMode == "AMOLED Black"
+    val isAmoled = true
     val isAccentTheme = false
     val themeTrack = current ?: lastPlayed
     val accent = Purple
-    val dark = isAccentTheme || isAmoled || (themeMode != "Light" && (themeMode != "System" || systemDark))
-    val background = when { isAmoled -> Color.Black; dark -> Deep; else -> Color(0xFFF5F4FA) }
+    val dark = true
+    val background = Color.Black
     val foreground = if (dark) Color.White else Color(0xFF22232E)
     val muted = if (dark) Subtle else Color(0xFF6E7081)
-    val surface = if (isAmoled) Color(0xFF090909) else if (dark) CardDark else Color.White
+    val surface = Color(0xFF101014)
     val colors = if (dark) darkColorScheme(primary=accent, background=background, surface=surface, onSurface=foreground, onBackground=foreground)
         else lightColorScheme(primary=accent, background=background, surface=surface, onSurface=foreground, onBackground=foreground)
 
@@ -530,29 +530,6 @@ private fun SettingsTab(theme:String,dark:Boolean,fg:Color,muted:Color,vm:OnPlay
                         Icon(Icons.Default.Language,null,tint=Purple)
                         Text(language, color=fg, modifier=Modifier.weight(1f).padding(start=12.dp))
                         if(appLanguage==language) Icon(Icons.Default.CheckCircle,null,tint=Purple)
-                    }
-                }
-            }
-        }
-        Text(tr("APPEARANCE"),color=muted,fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.6.sp,modifier=Modifier.padding(top=22.dp))
-        Card(
-            Modifier.fillMaxWidth().padding(top=10.dp),
-            shape=RoundedCornerShape(24.dp),
-            colors=CardDefaults.cardColors(containerColor=if(dark) CardDark else Color.White)
-        ) {
-            Column(Modifier.padding(16.dp)) {
-                listOf("Dark","Light","System","AMOLED Black").forEach { mode ->
-                    Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                            .clickable { vm.setTheme(mode) }.padding(vertical=13.dp,horizontal=4.dp),
-                        verticalAlignment=Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.Default.Palette,
-                            contentDescription=null,tint=Purple
-                        )
-                        Text(mode,color=fg,modifier=Modifier.weight(1f).padding(start=12.dp))
-                        if(theme==mode) Icon(Icons.Default.CheckCircle,contentDescription="Selected",tint=Purple)
                     }
                 }
             }
